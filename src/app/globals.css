@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 250 252;
+  --bg-raised: 255 255 255;
+  --ink: 12 12 22;
+  --ink-muted: 90 90 110;
+  --border: 228 228 238;
+}
+
+.dark {
+  --bg: 7 7 12;
+  --bg-raised: 15 15 24;
+  --ink: 240 240 245;
+  --ink-muted: 160 160 178;
+  --border: 40 40 54;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--ink));
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-content px-6 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent-700;
+  }
+
+  .card {
+    @apply rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--bg-raised))] shadow-card;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent-600 dark:bg-accent-600 dark:hover:bg-accent-500;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--bg-raised))] px-5 py-3 text-sm font-semibold text-[rgb(var(--ink))] transition hover:border-accent-300 hover:text-accent-700;
+  }
+
+  .badge-soon {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-amber-800;
+  }
+
+  .badge-live {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-800;
+  }
+}
+
+.prose-body p {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  color: rgb(var(--ink-muted));
+  overflow-wrap: break-word;
+}
+
+.prose-body p:first-child {
+  margin-top: 0;
+}
