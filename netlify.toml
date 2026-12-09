@@ -1,0 +1,7 @@
+# Netlify site for the public site (dasenter.com, www.dasenter.com). No database, no secrets.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
