@@ -70,6 +70,12 @@ export function Footer() {
             <Link href="/get-started" className="hover:text-accent-700">
               Get Started
             </Link>
+            <Link href="/stores" className="hover:text-accent-700">
+              Browse shops
+            </Link>
+            <Link href="/privacy" className="hover:text-accent-700">
+              Privacy Policy
+            </Link>
           </div>
         </div>
       </div>

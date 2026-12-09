@@ -22,6 +22,18 @@ Nexweb links out to the real Dasenter dashboard (default
 Dasenter being up: every page here is static content, built once, that
 happens to contain a few outbound links.
 
+## Deploy (dasenter.com)
+
+Nexweb is the site at `dasenter.com` (and `www`); the store-owner app is `app.dasenter.com`, the developer app `dev.dasenter.com`.
+
+- Point `dasenter.com` and `www.dasenter.com` DNS at this deployment.
+- Environment (all optional, the defaults are production values):
+  - `NEXWEB_SITE_URL` — this site's origin for canonicals/sitemap (default `https://dasenter.com`; Vercel previews use their own URL).
+  - `NEXT_PUBLIC_DASENTER_APP_URL` — the owner app (default `https://app.dasenter.com`). Set `http://localhost:3001` for local work against a local app; it is read at build time.
+  - `NEXT_PUBLIC_DASENTER_DEV_URL` — the developer app (default `https://dev.dasenter.com`).
+- `domainRoutes.js` keeps old `dasenter.com` links working: owner-app paths (`/login`, `/dashboard`, `/checkout`, `/sdk`, `/api/*`, …) redirect to the app, `/developer/*` to the developer app, `/features` and `/connectors` to `/learn-more` and `/connect`; `/api/health`, `/api/dasent/users*` and `/sitemap-shops.xml` are proxied to the app.
+- `/stores` reads the app's public `GET /api/public/stores` and `/api/public/stores/search`.
+
 ## What's here
 
 - `/` — landing page

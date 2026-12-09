@@ -93,7 +93,7 @@ describe('Checker reference', () => {
   });
 
   it('the dashboard\'s old "Learn more about this check" links redirect to a real checker, and never shadow a real feature page', async () => {
-    const redirects = await nextConfig.redirects();
+    const redirects = (await nextConfig.redirects()).filter((r: { source: string }) => r.source.startsWith('/learn-more/'));
     expect(redirects.length).toBeGreaterThan(0);
     const featureSlugs = new Set(features.map((f) => f.slug));
     const entryIds = new Set(guides.flatMap((g) => [...g.on, ...g.off.entries].map((e) => e.id)));

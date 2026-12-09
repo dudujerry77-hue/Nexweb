@@ -5,7 +5,7 @@ import { NEXWEB_SITE_URL } from '@/lib/site';
 const BASE_URL = NEXWEB_SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ['', '/get-started', '/learn-more', '/connect', '/checker', '/files'].map((path) => ({
+  const staticRoutes = ['', '/get-started', '/learn-more', '/connect', '/checker', '/files', '/stores', '/privacy'].map((path) => ({
     url: `${BASE_URL}${path}`,
     lastModified: new Date(),
   }));

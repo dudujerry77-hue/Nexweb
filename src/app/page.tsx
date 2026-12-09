@@ -5,7 +5,7 @@ import { CompareDiagram } from '@/components/CompareDiagram';
 import { FlowDiagram } from '@/components/FlowDiagram';
 import { LearnMoreCard } from '@/components/LearnMoreCard';
 import { getFeature } from '@/content/features';
-import { DASENTER_APP_URL } from '@/lib/site';
+import { DASENTER_APP_URL, NEXWEB_SITE_URL } from '@/lib/site';
 
 const CENTRALIZES = [
   'Stores',
@@ -33,6 +33,28 @@ const WHY_DASENTER = [
 ];
 
 const HIGHLIGHT_SLUGS = ['products', 'product-sync', 'orders', 'integrations', 'javascript-sdk'];
+
+// The shop-site path: a merchant without a website gets a public shop at <name>.dasenter.com.
+const SHOP_STEPS = [
+  { title: 'Create your shop', body: 'Choose a shop template, add your products, and set the payment method your customers will use.' },
+  { title: 'Share your shop link', body: 'Publish your public shop so customers can browse your products and place orders.' },
+  { title: 'Receive and manage orders', body: 'Customers can order through WhatsApp or pay with your configured Paystack account. Manage products and orders in Dasenter.' },
+];
+
+// Keep in step with the app's billing prices (packages/core/billingPricing.ts in the Dasenter repo).
+const STORE_CONNECTION_PLANS = [
+  { name: 'Free', price: 'Free', tagline: 'One store for two months, then read-only access.', features: ['1 store', 'Connect your existing website'] },
+  { name: 'Paid', price: '₦7,000/month', tagline: 'For one connected store.', features: ['1 store', 'Connect your existing website', 'Order and product management', 'Developer requests and worker access'] },
+  { name: 'Custom', price: 'Contact us', tagline: 'For multiple connected stores.', features: ['Multiple stores', 'Connect your existing websites', 'Order and product management'] },
+];
+
+const WEBSITE_JSON_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Dasenter',
+  alternateName: 'dasenter.com',
+  url: `${NEXWEB_SITE_URL}/`,
+}).replace(/</g, '\\u003c');
 
 const GET_STARTED_STEPS = [
   'Create an account and log in.',
@@ -234,6 +256,58 @@ export default function HomePage() {
         </div>
       </Section>
 
+      {/* Shop sites */}
+      <Section id="shop" className="bg-[rgb(var(--bg-raised))]">
+        <SectionHeading
+          center
+          eyebrow="No website yet?"
+          title="Create your shop. Take orders on WhatsApp or Paystack."
+          body="Choose a storefront, add your products, and share your public shop link. Customers can order through WhatsApp or pay online with your Paystack account, while you manage your shop in Dasenter."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          {SHOP_STEPS.map((step, index) => (
+            <div key={step.title} className="card p-6">
+              <div className="mb-3 text-sm font-semibold text-accent-700 dark:text-accent-400">Step {index + 1}</div>
+              <h3 className="mb-2 font-semibold text-[rgb(var(--ink))]">{step.title}</h3>
+              <p className="text-sm leading-relaxed text-[rgb(var(--ink)_/_60%)]">{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a href={`${DASENTER_APP_URL}/register`} className="btn-primary">
+            Create your shop <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <Link href="/stores" className="btn-secondary">
+            Browse shops
+          </Link>
+        </div>
+      </Section>
+
+      {/* Pricing */}
+      <Section id="pricing">
+        <SectionHeading center eyebrow="Pricing" title="Connect an existing store" body="Bring your existing website or app into the Dasenter dashboard." />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {STORE_CONNECTION_PLANS.map((plan) => (
+            <article key={plan.name} className="card flex flex-col p-6">
+              <h3 className="font-semibold text-[rgb(var(--ink))]">{plan.name}</h3>
+              <div className="mt-2 text-2xl font-bold text-[rgb(var(--ink))]">{plan.price}</div>
+              <p className="mt-1 text-sm text-[rgb(var(--ink)_/_60%)]">{plan.tagline}</p>
+              <ul className="mt-4 flex-1 space-y-2 text-sm text-[rgb(var(--ink)_/_80%)]">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" aria-hidden="true" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-[rgb(var(--ink)_/_60%)]">
+          For developer-built connections, Dasenter provides an API, signed webhooks, and a JavaScript SDK so your website or app can send store data to the dashboard.
+        </p>
+      </Section>
+
       {/* Final CTA */}
       <Section className="pb-24">
         <div className="card flex flex-col items-center gap-6 bg-ink-950 px-8 py-14 text-center shadow-glow">
@@ -256,6 +330,7 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: WEBSITE_JSON_LD }} />
     </>
   );
 }

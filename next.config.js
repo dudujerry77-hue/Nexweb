@@ -1,3 +1,5 @@
+const { appRedirects, appRewrites } = require('./domainRoutes');
+
 // The Dasenter dashboard's "Learn more about this check" links point at these
 // /learn-more/<name> pages; each one now lands on its section of /checker.
 const OLD_CHECK_LINKS = {
@@ -16,11 +18,17 @@ const OLD_CHECK_LINKS = {
 const nextConfig = {
   reactStrictMode: true,
   async redirects() {
-    return Object.entries(OLD_CHECK_LINKS).map(([slug, anchor]) => ({
-      source: `/learn-more/${slug}`,
-      destination: `/checker#${anchor}`,
-      permanent: false,
-    }));
+    return [
+      ...Object.entries(OLD_CHECK_LINKS).map(([slug, anchor]) => ({
+        source: `/learn-more/${slug}`,
+        destination: `/checker#${anchor}`,
+        permanent: false,
+      })),
+      ...appRedirects(),
+    ];
+  },
+  async rewrites() {
+    return appRewrites();
   },
   async headers() {
     return [

@@ -163,12 +163,12 @@ const FRONTEND_INDEX_HTML = `<!DOCTYPE html>
        Replace the values below with the ones on your Frontend SDK setup page in the Dasenter dashboard.
        Dasenter reads this block from the page, so keep every value a plain quoted string.
        The script address and apiBase are the address of your Dasenter server. -->
-  <script src="http://localhost:3001/sdk/nexora.js"></script>
+  <script src="https://app.dasenter.com/sdk/nexora.js"></script>
   <script>
     Dasenter.init({
       storeId: "PASTE_YOUR_STORE_ID",
       publicKey: "PASTE_YOUR_PUBLIC_KEY",
-      apiBase: "http://localhost:3001"
+      apiBase: "https://app.dasenter.com"
     });
     Dasenter.trackPageView();
   </script>
@@ -265,12 +265,12 @@ const DASENTER_INDEX_HTML = `<!DOCTYPE html>
        Replace the values below with the ones on your JavaScript SDK setup page in the Dasenter dashboard.
        Dasenter reads this block from the page, so keep every value a plain quoted string.
        The script address and apiBase are the address of your Dasenter server. -->
-  <script src="http://localhost:3001/sdk/nexora.js"></script>
+  <script src="https://app.dasenter.com/sdk/nexora.js"></script>
   <script>
     Dasenter.init({
       storeId: "PASTE_YOUR_STORE_ID",
       publicKey: "PASTE_YOUR_JAVASCRIPT_SDK_PUBLIC_KEY",
-      apiBase: "http://localhost:3001"
+      apiBase: "https://app.dasenter.com"
     });
     Dasenter.trackPageView();
   </script>
@@ -516,7 +516,7 @@ function loadEnv(file) {
 loadEnv(path.join(__dirname, '.env'));
 
 var PORT = Number(process.env.PORT) || 4003;
-var DASENTER = (process.env.DASENTER_API_BASE || 'http://localhost:3001').replace(/\\/$/, '');
+var DASENTER = (process.env.DASENTER_API_BASE || 'https://app.dasenter.com').replace(/\\/$/, '');
 var STORE_ID = process.env.DASENTER_STORE_ID;
 var API_KEY = process.env.DASENTER_API_KEY;               // nx_live_ key of the Dasenter API integration
 var WEBHOOK_KEY = process.env.DASENTER_WEBHOOK_KEY;       // nx_live_ key of the Dasenter Webhooks integration
@@ -785,7 +785,7 @@ server.listen(PORT, '127.0.0.1', function () {
 
 const DASENTER_ENV_ON = `# Read once when the server starts — restart it after any change.
 PORT=4003
-DASENTER_API_BASE=http://localhost:3001
+DASENTER_API_BASE=https://app.dasenter.com
 DASENTER_STORE_ID=PASTE_YOUR_STORE_ID
 
 # The secret key (nx_live_...) of the Dasenter API integration:
@@ -800,7 +800,7 @@ DASENTER_VERIFY_CODE=PASTE_THE_VERIFY_CODE
 
 const DASENTER_ENV_OFF = `# Read once when the server starts — restart it after any change.
 PORT=4003
-DASENTER_API_BASE=http://localhost:3001
+DASENTER_API_BASE=https://app.dasenter.com
 DASENTER_STORE_ID=PASTE_YOUR_STORE_ID
 
 # The secret key (nx_live_...) of the Dasenter API integration:

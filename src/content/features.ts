@@ -187,7 +187,7 @@ export const features: Feature[] = [
         {
           caption: 'Creating the same product via the API instead (POST /api/products)',
           language: 'Bash',
-          code: `curl -X POST http://localhost:3001/api/products \\
+          code: `curl -X POST https://app.dasenter.com/api/products \\
   -H "Authorization: Bearer nx_live_your_key" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -332,7 +332,7 @@ export const features: Feature[] = [
         {
           caption: 'A real order create request (POST /api/orders)',
           language: 'Bash',
-          code: `curl -X POST http://localhost:3001/api/orders \\
+          code: `curl -X POST https://app.dasenter.com/api/orders \\
   -H "Authorization: Bearer nx_live_your_key" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -491,7 +491,7 @@ export const features: Feature[] = [
         {
           caption: 'Using curl (works in any terminal, no code required) — creates a real order',
           language: 'Bash',
-          code: `curl -X POST http://localhost:3001/api/orders \\
+          code: `curl -X POST https://app.dasenter.com/api/orders \\
   -H "Authorization: Bearer nx_live_<your-generated-key>" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -505,7 +505,7 @@ export const features: Feature[] = [
         {
           caption: 'Using Node.js (18 or newer — fetch is already built in) — creates a real product',
           language: 'JavaScript',
-          code: `const res = await fetch('http://localhost:3001/api/products', {
+          code: `const res = await fetch('https://app.dasenter.com/api/products', {
   method: 'POST',
   headers: {
     Authorization: 'Bearer nx_live_<your-generated-key>',
@@ -527,7 +527,7 @@ console.log(result); // { data: { id: "...", sku: "SHOE-001", ... } }`,
           code: `import requests
 
 response = requests.get(
-    "http://localhost:3001/api/orders",
+    "https://app.dasenter.com/api/orders",
     params={"storeId": "your_store_id"},
     headers={"Authorization": "Bearer nx_live_<your-generated-key>"},
 )
@@ -609,7 +609,7 @@ const body = JSON.stringify({
 // its end using your secret, and only accepts the request if the two match.
 const signature = 'sha256=' + crypto.createHmac('sha256', secret).update(\`\${timestamp}.\${body}\`).digest('hex');
 
-await fetch('http://localhost:3001/api/webhooks/inventory', {
+await fetch('https://app.dasenter.com/api/webhooks/inventory', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -638,7 +638,7 @@ signature = "sha256=" + hmac.new(
 ).hexdigest()
 
 requests.post(
-    "http://localhost:3001/api/webhooks/inventory",
+    "https://app.dasenter.com/api/webhooks/inventory",
     data=body,  # send the exact same text you just signed, not requests' own json= re-encoding
     headers={
         "Content-Type": "application/json",
@@ -809,7 +809,7 @@ app.listen(3000);`,
           language: 'HTML',
           code: `<script src="https://your-dasenter-host/sdk/nexora.js"></script>
 <script>
-  Dasenter.init({ storeId: "your_store_id", publicKey: "nx_public_xxxxx", apiBase: "http://localhost:3001" });
+  Dasenter.init({ storeId: "your_store_id", publicKey: "nx_public_xxxxx", apiBase: "https://app.dasenter.com" });
   // From this line on, JavaScript errors, failed fetch() calls, and
   // console.error() calls on this page are already being watched —
   // you don't have to write anything else for that part.
@@ -894,7 +894,7 @@ app.listen(3000);`,
           language: 'HTML',
           code: `<script src="https://your-dasenter-host/sdk/nexora.js"></script>
 <script>
-  Dasenter.init({ storeId: "your_store_id", publicKey: "nx_public_xxxxx", apiBase: "http://localhost:3001" });
+  Dasenter.init({ storeId: "your_store_id", publicKey: "nx_public_xxxxx", apiBase: "https://app.dasenter.com" });
   Dasenter.trackProduct({
     sku: "RICE-001",
     name: "Rice",

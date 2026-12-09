@@ -92,12 +92,12 @@ const HTTP_AVAILABILITY_ERROR: CheckerError = {
   fix: ['Make sure your server or website is running and publicly reachable on the port in the saved address.', 'Open the same address in a browser: if the browser cannot load it, Dasenter cannot either.'],
 };
 
-const SNIPPET = `<script src="http://localhost:3001/sdk/nexora.js"></script>
+const SNIPPET = `<script src="https://app.dasenter.com/sdk/nexora.js"></script>
 <script>
   Dasenter.init({
     storeId: "<your store id>",
     publicKey: "<your public key>",
-    apiBase: "http://localhost:3001"
+    apiBase: "https://app.dasenter.com"
   });
   Dasenter.trackPageView();
 </script>`;
@@ -761,7 +761,7 @@ await sendOrder(someRealOrder);      // the sendOrder function from the connect 
             code: `Dasenter.init({
   storeId: "<your store id>",        // this store's ID, as a plain string
   publicKey: "<your public key>",
-  apiBase: "http://localhost:3001"
+  apiBase: "https://app.dasenter.com"
 });`,
           },
         ],
@@ -786,8 +786,8 @@ await sendOrder(someRealOrder);      // the sendOrder function from the connect 
           {
             caption: 'Right and wrong',
             language: 'javascript',
-            code: `apiBase: "http://localhost:3001"    // correct
-apiBase: "http://localhost:3001/"   // wrong: trailing slash
+            code: `apiBase: "https://app.dasenter.com"    // correct
+apiBase: "https://app.dasenter.com/"   // wrong: trailing slash
 apiBase: "http://localhost:3000"    // wrong: a different server`,
           },
         ],
@@ -921,7 +921,7 @@ dvcode_<the code from "Prove you control this website">`,
             fix: ['Copy the Store ID from this integration\'s setup page.'],
           },
         ],
-        examples: [{ caption: 'Correct', language: 'javascript', code: `Dasenter.init({ storeId: "<your store id>", publicKey: "<your public key>", apiBase: "http://localhost:3001" });` }],
+        examples: [{ caption: 'Correct', language: 'javascript', code: `Dasenter.init({ storeId: "<your store id>", publicKey: "<your public key>", apiBase: "https://app.dasenter.com" });` }],
       },
       {
         id: 'public-key',
@@ -939,8 +939,8 @@ dvcode_<the code from "Prove you control this website">`,
           {
             caption: 'Right and wrong',
             language: 'javascript',
-            code: `apiBase: "http://localhost:3001"    // correct
-apiBase: "http://localhost:3001/"   // wrong: trailing slash
+            code: `apiBase: "https://app.dasenter.com"    // correct
+apiBase: "https://app.dasenter.com/"   // wrong: trailing slash
 apiBase: "http://localhost:3000"    // wrong: a different server`,
           },
         ],
@@ -1002,7 +1002,7 @@ Dasenter.trackProduct({
           {
             caption: 'Status: show a customer their order\'s status (the order id is the one Dasenter Checkout gave them)',
             language: 'javascript',
-            code: `fetch('http://localhost:3001/api/checkout/<your store id>/orders/' + encodeURIComponent(orderId))
+            code: `fetch('https://app.dasenter.com/api/checkout/<your store id>/orders/' + encodeURIComponent(orderId))
   .then(function (r) { return r.json(); })
   .then(function (body) {
     // body.data: { storeName, externalId, status, total, currency, deliveryAddress, createdAt, items }
@@ -1032,7 +1032,7 @@ Dasenter.trackProduct({
             code: `Dasenter.init({
   storeId: "<your store id>",
   publicKey: "<your public key>",
-  apiBase: "http://localhost:3001"
+  apiBase: "https://app.dasenter.com"
   // autoCapture: false   <- remove this line; it stops error reporting
 });`,
           },

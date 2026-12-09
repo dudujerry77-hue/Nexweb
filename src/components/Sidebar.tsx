@@ -8,6 +8,8 @@ const NAV_LINKS = [
   { href: '/learn-more', label: 'Learn More' },
   { href: '/connect', label: 'Connections' },
   { href: '/learn-more/security', label: 'Security' },
+  { href: '/#pricing', label: 'Pricing' },
+  { href: '/stores', label: 'Find a shop' },
 ];
 
 /**
