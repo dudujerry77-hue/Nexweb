@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowLeft, CheckCircle2, AlertTriangle, ArrowUpRight, Zap, Database } from 'lucide-react';
 import { Section } from '@/components/Section';
 import { CodeBlock } from '@/components/CodeBlock';
-import { ConnectSubNav } from '@/components/ConnectSubNav';
 import { ExpandableCode } from '@/components/ExpandableCode';
 import { getFeature, CONNECTOR_SLUGS } from '@/content/features';
 
@@ -25,8 +24,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 // /connect page with in-page anchors) — a direct link to e.g.
 // /connect/api now lands exactly on that connector, with its own title,
 // its own metadata, and next/prev connector navigation, rather than a
-// scroll position on a shared page. See ConnectSubNav for the connector
-// type navigation shared by the index and every detail page.
+// scroll position on a shared page. Connector type navigation lives in
+// the site Sidebar.
 export default function ConnectDetailPage({ params }: { params: { slug: string } }) {
   if (!(CONNECTOR_SLUGS as readonly string[]).includes(params.slug)) notFound();
   const feature = getFeature(params.slug);
@@ -41,9 +40,8 @@ export default function ConnectDetailPage({ params }: { params: { slug: string }
 
   return (
       <Section className="pt-10 pb-24">
-        <div className="grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
-        <ConnectSubNav activeSlug={feature.slug} />
-        <main className="min-w-0">
+        <div>
+        <div className="min-w-0">
         <div className="max-w-3xl">
           <Link href="/connect" className="inline-flex items-center gap-1.5 text-sm font-medium text-[rgb(var(--ink)_/_60%)] hover:text-accent-700">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All connectors
@@ -159,7 +157,7 @@ export default function ConnectDetailPage({ params }: { params: { slug: string }
             )}
           </div>
         </div>
-        </main>
+        </div>
         </div>
       </Section>
   );

@@ -182,7 +182,7 @@ export default function LearnMoreDetailPage({ params }: { params: { slug: string
         {isConnector && tutorial && (
           <Link
             href={`/connect/${feature.slug}`}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-ink-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-ink-950/90 dark:bg-accent-600 dark:hover:bg-accent-500"
+            className="btn-primary w-full"
           >
             <GraduationCap className="h-4 w-4" aria-hidden="true" /> How to connect
           </Link>

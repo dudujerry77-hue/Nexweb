@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Section } from '@/components/Section';
-import { ConnectSubNav } from '@/components/ConnectSubNav';
 import { CONNECTOR_TYPES, getFeature } from '@/content/features';
 
 export const metadata: Metadata = {
@@ -21,9 +20,8 @@ export default function ConnectIndexPage() {
         </p>
       </div>
 
-      <div className="mt-10 grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
-        <ConnectSubNav activeSlug={null} />
-        <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+      <div className="mt-10">
+        <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {CONNECTOR_TYPES.map((connector) => {
             const feature = connector.slug ? getFeature(connector.slug) : null;
             const description = connector.children
@@ -38,11 +36,11 @@ export default function ConnectIndexPage() {
               {connector.children ? <div className="mt-4 space-y-2 border-t border-[rgb(var(--border))] pt-3">
                 {connector.children.map((slug) => {
                   const child = getFeature(slug);
-                  return child && <Link key={slug} href={`/connect/${slug}`} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm font-medium text-accent-700 transition hover:bg-[rgb(var(--bg))] dark:text-accent-400">
+                  return child && <Link key={slug} href={`/learn-more/${slug}`} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm font-medium text-accent-700 transition hover:bg-[rgb(var(--bg))] dark:text-accent-400">
                     {child.title.replace('The Dasenter ', '').replace('Dasenter ', '')}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>;
                 })}
-              </div> : connector.slug ? <Link href={`/connect/${connector.slug}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-800 dark:text-accent-400">
+              </div> : connector.slug ? <Link href={`/learn-more/${connector.slug}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-800 dark:text-accent-400">
                 View guide <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link> : null}
             </article>;

@@ -33,7 +33,7 @@ body {
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent-700;
+    @apply block text-sm font-bold uppercase tracking-wider text-[rgb(var(--ink)_/_70%)];
   }
 
   .card {
@@ -41,7 +41,7 @@ body {
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent-600 dark:bg-accent-600 dark:hover:bg-accent-500;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-transparent bg-ink-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink-800 dark:border-accent-900 dark:bg-accent-950 dark:hover:bg-accent-900;
   }
 
   .btn-secondary {

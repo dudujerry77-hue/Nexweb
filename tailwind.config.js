@@ -22,6 +22,7 @@ module.exports = {
           700: '#4a24cc',
           800: '#3c1ea3',
           900: '#301a7d',
+          950: '#160e3a',
         },
       },
       fontFamily: {
