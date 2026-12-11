@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { CONNECTOR_SLUGS, CONNECTOR_TYPES, getFeature } from '@/content/features';
+import { CONNECTOR_SLUGS, CONNECTOR_TYPES, features, getFeature } from '@/content/features';
 
 describe('Nexweb connection guides', () => {
-  it('lists the six connector types from the Dasenter store selector', () => {
+  it('lists the visible connector types', () => {
     expect(CONNECTOR_TYPES.map(({ label }) => label)).toEqual([
-      'Dasenter', 'Frontend', 'Shopify', 'WooCommerce', 'Developer connection', 'Shop site',
+      'Dasenter', 'Frontend', 'Developer connection', 'Shop site',
     ]);
   });
 
@@ -29,8 +29,13 @@ describe('Nexweb connection guides', () => {
     }
   });
 
-  it('marks the native WooCommerce connector as coming soon', () => {
-    expect(CONNECTOR_TYPES.find((type) => type.id === 'woocommerce')?.status).toBe('Coming soon');
-    expect(getFeature('woocommerce')?.tutorial?.whatItDoes).toContain('coming soon');
+  it('hides Shopify and WooCommerce everywhere on the site', () => {
+    for (const slug of ['shopify', 'woocommerce']) {
+      expect(getFeature(slug), slug).toBeUndefined();
+      expect(features.map((f) => f.slug)).not.toContain(slug);
+      expect(CONNECTOR_SLUGS as readonly string[]).not.toContain(slug);
+    }
+    const visibleText = JSON.stringify(features) + JSON.stringify(CONNECTOR_TYPES);
+    expect(visibleText).not.toMatch(/shopify|woocommerce/i);
   });
 });

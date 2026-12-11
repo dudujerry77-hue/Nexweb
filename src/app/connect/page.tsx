@@ -6,7 +6,7 @@ import { CONNECTOR_TYPES, getFeature } from '@/content/features';
 
 export const metadata: Metadata = {
   title: 'How to connect',
-  description: 'Step-by-step guides for all six ways to connect a website, app, developer, or shop site to Dasenter.',
+  description: 'Step-by-step guides for all the ways to connect a website, app, developer, or shop site to Dasenter.',
 };
 
 export default function ConnectIndexPage() {
@@ -16,7 +16,7 @@ export default function ConnectIndexPage() {
         <span className="eyebrow">Tutorials</span>
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-[rgb(var(--ink))] sm:text-4xl">How to connect a store</h1>
         <p className="mt-4 text-lg leading-relaxed text-[rgb(var(--ink)_/_60%)]">
-          Pick the connection that matches your setup. Dasenter has three connection methods; the other options cover a frontend-only website, Shopify, WooCommerce, a developer request, or a Dasenter shop site.
+          Pick the connection that matches your setup. Dasenter has three connection methods; the other options cover a frontend-only website, a developer request, or a Dasenter shop site.
         </p>
       </div>
 
