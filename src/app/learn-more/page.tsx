@@ -8,10 +8,11 @@ export const metadata: Metadata = {
   description: 'Every real Dasenter feature explained: what it is, why it matters, how it works, and how to use it.',
 };
 
-const CATEGORIES = ['Core', 'Connectivity', 'Operations', 'Trust'] as const;
+const CATEGORIES = ['Core', 'Shop', 'Connectivity', 'Operations', 'Trust'] as const;
 
 const CATEGORY_INTRO: Record<(typeof CATEGORIES)[number], string> = {
   Core: 'The data a store actually runs on: stores, products, orders.',
+  Shop: 'A ready-made shop: its design, payments, domain and restaurant tools.',
   Connectivity: 'The real, documented ways a website connects to Dasenter.',
   Operations: 'What keeps a connected store visible and responsive day to day.',
   Trust: 'How Dasenter protects stores, credentials, and data.',
@@ -37,7 +38,7 @@ export default function LearnMorePage() {
           return (
             <div key={category}>
               <div className="flex items-baseline justify-between gap-4 border-b border-[rgb(var(--border))] pb-3">
-                <h2 className="text-lg font-bold text-[rgb(var(--ink))]">{category}</h2>
+                <h2 className="text-lg font-bold text-[rgb(var(--ink))]">{category === 'Shop' ? 'Shop & payments' : category}</h2>
                 <p className="text-sm text-[rgb(var(--ink)_/_50%)]">{CATEGORY_INTRO[category]}</p>
               </div>
               <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

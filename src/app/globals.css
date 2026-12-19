@@ -68,3 +68,14 @@ body {
 .prose-body p:first-child {
   margin-top: 0;
 }
+
+/* Scrollbars and other browser-drawn parts follow the theme. */
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+nav[aria-label='Site'] {
+  scrollbar-width: thin;
+}

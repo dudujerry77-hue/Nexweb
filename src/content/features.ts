@@ -3,6 +3,9 @@
 // Dasenter functionality. Anything not actually built is labeled explicitly
 // with `comingSoon` rather than described as available today.
 
+import { paymentGuides } from './paymentGuides';
+import { shopFeatures } from './shopFeatures';
+
 export type FlowStep = {
   label: string;
   detail?: string;
@@ -10,6 +13,10 @@ export type FlowStep = {
 
 /** A real, copy-pasteable code example — always labeled with its real language/format (JavaScript, Python, Bash, HTML, JSON, ...), never left unlabeled. */
 export type CodeExample = { caption: string; language: string; code: string };
+
+export type GuideLink = { label: string; href: string };
+/** One numbered part of a longer guide (e.g. "Get your two keys"), with its own steps, warning and official links. */
+export type GuideStage = { title: string; intro?: string; steps: string[]; note?: string; links?: GuideLink[] };
 
 /**
  * A short, beginner-friendly walkthrough for one feature — rendered on its
@@ -24,6 +31,12 @@ export type Tutorial = {
   whatItDoes: string;
   whatYouNeed: string[];
   steps: string[];
+  /** Used instead of `steps` when the guide has several parts, such as opening an account and then connecting it. */
+  stages?: GuideStage[];
+  /** Another company's prices, always with a link to where they publish them. */
+  costs?: { title: string; rows: [string, string][]; source: GuideLink };
+  /** Real error messages and questions, with what to do. */
+  problems?: { question: string; answer: string }[];
   /**
    * Real backend/API examples, when the feature actually involves one —
    * omitted for pure-UI features. An array (not a single example) so a
@@ -73,7 +86,7 @@ export type Feature = {
   slug: string;
   title: string;
   tagline: string;
-  category: 'Core' | 'Connectivity' | 'Operations' | 'Trust';
+  category: 'Core' | 'Shop' | 'Connectivity' | 'Operations' | 'Trust';
   /** Short line shown on homepage/learn-more cards. */
   summary: string;
   whatIsIt: string[];
@@ -1218,10 +1231,10 @@ app.listen(3000);`,
     whatIsIt: ['A shop site is a public product page hosted by Dasenter for a store. It displays the store catalog and gives customers a way to place orders.'],
     whyItMatters: ['A store can share its catalog and receive orders without first building a separate website.'],
     howItWorks: ['The owner configures the shop page from the store dashboard, tests its private preview, then publishes it. The shop page uses the store’s own products and settings.'],
-    howToUse: ['Open a store and choose Shop site settings.', 'Set the page details and customer contact information, then save and run Test shop site.', 'Open the private test link and check the page.', 'After the test passes, choose Publish shop site.', 'If using a custom domain, add it in settings, create the displayed DNS record, and verify the domain.'],
+    howToUse: ['Open a store and choose Shop site settings.', 'Set the page details, opening hours and customer contact information, then save and run Test shop site.', 'Open the private test link and check the page.', 'After the test passes, choose how customers pay: WhatsApp, or Paystack and Flutterwave.', 'Save and publish the shop.', 'If you want your own domain, buy it under Shop domain. Dasenter connects it for you.'],
     example: ['A store owner can publish a catalog page and share its public link with customers.'],
-    limitations: ['A shop site is a Dasenter-hosted storefront, not an external website connector. A custom domain is not live until its ownership and DNS checks pass.'],
-    related: ['stores', 'products', 'orders'],
+    limitations: ['A shop site is a Dasenter-hosted storefront, not an external website connector. Your own domain is optional and paid for separately each year.'],
+    related: ['shop-templates', 'paystack', 'flutterwave', 'whatsapp-orders', 'shop-domain', 'products'],
     tutorial: {
       whatItDoes: 'Publishes a customer-facing shop page using the products and settings of one Dasenter store.',
       whatYouNeed: ['A Dasenter store', 'Products to show customers', 'The page details and customer contact information'],
@@ -1229,13 +1242,16 @@ app.listen(3000);`,
         'Open the store and choose Shop site settings.',
         'Enter the page details and customer contact information, then save the settings.',
         'Choose Test shop site and open the private test link to review the page.',
-        'After the test succeeds, choose Publish shop site.',
-        'To use a custom domain, enter it in settings, add the displayed DNS record, and verify it before sharing the custom address.',
+        'After the test succeeds, choose how customers pay: WhatsApp, or Paystack and Flutterwave. The payment guides show how to get your keys.',
+        'Choose Save and publish shop.',
+        'If you want your own domain, buy it under Shop domain. Dasenter registers and connects it, so there are no DNS records to add.',
       ],
       successLooksLike: 'The shop page opens at its public address and displays the selected store’s products.',
-      commonMistake: 'Saving settings alone does not publish a shop site. Run the test and then choose Publish shop site.',
+      commonMistake: 'Saving settings alone does not publish a shop site. Run the test, set how customers pay, then publish.',
     },
   },
+  ...paymentGuides,
+  ...shopFeatures,
 ];
 
 export function getFeature(slug: string): Feature | undefined {
@@ -1252,16 +1268,21 @@ export function getRelatedFeatures(feature: Feature): Feature[] {
 // The Dasenter API, Webhooks, and JavaScript SDK share one expandable
 // navigation group; Checkout remains a separate product feature, not one of
 // the connector types in the Dasenter store's selector.
-export const CONNECTOR_SLUGS = ['api', 'webhooks', 'javascript-sdk', 'frontend-sdk', 'developer-connection', 'shop-site'] as const;
+export const CONNECTOR_SLUGS = ['api', 'webhooks', 'javascript-sdk', 'frontend-sdk', 'developer-connection', 'shop-site', 'paystack', 'flutterwave'] as const;
+
+/** Payment guides are for owners who want the steps, so menus open the guide itself, not the description page. */
+const PAYMENT_SLUGS: readonly string[] = ['paystack', 'flutterwave'];
+export const guideHref = (slug: string) => (PAYMENT_SLUGS.includes(slug) ? `/connect/${slug}` : `/learn-more/${slug}`);
 
 /** The connector types shown on the Dasenter store's Connector type switcher. */
 export type ConnectorType = { id: string; label: string; status: string } & (
-  | { slug: string; children?: never }
-  | { children: readonly string[]; slug?: never }
+  | { slug: string; children?: never; description?: never }
+  | { children: readonly string[]; description: string; slug?: never }
 );
 export const CONNECTOR_TYPES: readonly ConnectorType[] = [
-  { id: 'dasenter', label: 'Dasenter', status: '3 options', children: ['api', 'webhooks', 'javascript-sdk'] },
+  { id: 'dasenter', label: 'Dasenter', status: '3 options', children: ['api', 'webhooks', 'javascript-sdk'], description: 'Connect your own backend using the Dasenter API or Webhooks, or add the JavaScript SDK to monitor a website.' },
   { id: 'frontend-sdk', label: 'Frontend', status: 'Available', slug: 'frontend-sdk' },
   { id: 'developer-connection', label: 'Developer connection', status: 'Available', slug: 'developer-connection' },
   { id: 'shop-site', label: 'Shop site', status: 'Available', slug: 'shop-site' },
+  { id: 'payments', label: 'Shop payments', status: '2 options', children: ['paystack', 'flutterwave'], description: 'Let customers pay online in your shop site. Create your Paystack or Flutterwave account, get your keys and connect them.' },
 ];

@@ -36,16 +36,9 @@ const HIGHLIGHT_SLUGS = ['products', 'product-sync', 'orders', 'integrations', '
 
 // The shop-site path: a merchant without a website gets a public shop at <name>.dasenter.com.
 const SHOP_STEPS = [
-  { title: 'Create your shop', body: 'Choose a shop template, add your products, and set the payment method your customers will use.' },
-  { title: 'Share your shop link', body: 'Publish your public shop so customers can browse your products and place orders.' },
-  { title: 'Receive and manage orders', body: 'Customers can order through WhatsApp or pay with your configured Paystack account. Manage products and orders in Dasenter.' },
-];
-
-// Keep in step with the app's billing prices (packages/core/billingPricing.ts in the Dasenter repo).
-const STORE_CONNECTION_PLANS = [
-  { name: 'Free', price: 'Free', tagline: 'One store for two months, then read-only access.', features: ['1 store', 'Connect your existing website'] },
-  { name: 'Paid', price: '₦7,000/month', tagline: 'For one connected store.', features: ['1 store', 'Connect your existing website', 'Order and product management', 'Developer requests and worker access'] },
-  { name: 'Custom', price: 'Contact us', tagline: 'For multiple connected stores.', features: ['Multiple stores', 'Connect your existing websites', 'Order and product management'] },
+  { title: 'Pick a design', body: 'Choose from 32 ready-made designs for shops and restaurants, then add your products and prices.' },
+  { title: 'Share your link', body: 'Send your shop link on WhatsApp, Instagram or anywhere your customers are. They can browse and order any time you are open.' },
+  { title: 'Get orders and get paid', body: 'Take orders on WhatsApp, or let customers pay online straight into your own Paystack or Flutterwave account.' },
 ];
 
 const WEBSITE_JSON_LD = JSON.stringify({
@@ -72,25 +65,63 @@ export default function HomePage() {
       {/* Hero */}
       <Section className="pb-12 pt-16 sm:pt-24">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="eyebrow">One control center for your connected websites and stores</span>
+          <span className="eyebrow">For shops, restaurants and small businesses</span>
           <h1 className="mt-6 text-4xl font-bold tracking-tight text-[rgb(var(--ink))] sm:text-5xl lg:text-6xl">
-            Every store you run.
+            Get your own shop website
             <br />
-            <span className="text-accent-600">One dashboard that actually knows it.</span>
+            <span className="text-accent-600 dark:text-accent-400">in minutes.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[rgb(var(--ink)_/_60%)]">
-            Dasenter connects to the websites, apps, and backends you already run through a documented API, signed
-            webhooks, or a lightweight SDK and centralizes their orders, products, integrations, and monitoring in
-            one operational layer. The website stays the storefront. Dasenter becomes the control center behind it.
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[rgb(var(--ink)_/_70%)]">
+            Pick a design, add your products and share your link. Customers order on WhatsApp or pay you online, and you
+            manage every order from your phone. No coding needed.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/get-started" className="btn-primary">
-              Get Started <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link href="/learn-more" className="btn-secondary">
-              Learn how it works
+            <a href={`${DASENTER_APP_URL}/register`} className="btn-primary">
+              Create your shop <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <Link href="/stores" className="btn-secondary">
+              See shops on Dasenter
             </Link>
           </div>
+          <p className="mt-5 text-sm text-[rgb(var(--ink)_/_60%)]">
+            Try selected designs free for 14 days. Already have a website?{' '}
+            <Link href="/connect" className="font-medium text-accent-700 underline underline-offset-2 dark:text-accent-400">
+              Connect it to Dasenter
+            </Link>
+          </p>
+        </div>
+      </Section>
+
+      {/* Shop sites */}
+      <Section id="shop" className="bg-[rgb(var(--bg-raised))]">
+        <SectionHeading
+          center
+          eyebrow="How it works"
+          title="Three steps to your first order"
+          body="You don’t need a designer or a developer. If you can post a product on WhatsApp, you can run your shop on Dasenter."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          {SHOP_STEPS.map((step, index) => (
+            <div key={step.title} className="card p-6">
+              <div className="mb-3 text-sm font-semibold text-accent-700 dark:text-accent-400">Step {index + 1}</div>
+              <h3 className="mb-2 font-semibold text-[rgb(var(--ink))]">{step.title}</h3>
+              <p className="text-sm leading-relaxed text-[rgb(var(--ink)_/_60%)]">{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a href={`${DASENTER_APP_URL}/register`} className="btn-primary">
+            Create your shop <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <Link href="/stores" className="btn-secondary">
+            Browse shops
+          </Link>
+          <Link href="/connect/paystack" className="btn-secondary">
+            Set up Paystack
+          </Link>
+          <Link href="/connect/flutterwave" className="btn-secondary">
+            Set up Flutterwave
+          </Link>
         </div>
       </Section>
 
@@ -256,69 +287,17 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Shop sites */}
-      <Section id="shop" className="bg-[rgb(var(--bg-raised))]">
-        <SectionHeading
-          center
-          eyebrow="No website yet?"
-          title="Create your shop. Take orders on WhatsApp or Paystack."
-          body="Choose a storefront, add your products, and share your public shop link. Customers can order through WhatsApp or pay online with your Paystack account, while you manage your shop in Dasenter."
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-3">
-          {SHOP_STEPS.map((step, index) => (
-            <div key={step.title} className="card p-6">
-              <div className="mb-3 text-sm font-semibold text-accent-700 dark:text-accent-400">Step {index + 1}</div>
-              <h3 className="mb-2 font-semibold text-[rgb(var(--ink))]">{step.title}</h3>
-              <p className="text-sm leading-relaxed text-[rgb(var(--ink)_/_60%)]">{step.body}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a href={`${DASENTER_APP_URL}/register`} className="btn-primary">
-            Create your shop <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <Link href="/stores" className="btn-secondary">
-            Browse shops
-          </Link>
-        </div>
-      </Section>
-
-      {/* Pricing */}
-      <Section id="pricing">
-        <SectionHeading center eyebrow="Pricing" title="Connect an existing store" body="Bring your existing website or app into the Dasenter dashboard." />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {STORE_CONNECTION_PLANS.map((plan) => (
-            <article key={plan.name} className="card flex flex-col p-6">
-              <h3 className="font-semibold text-[rgb(var(--ink))]">{plan.name}</h3>
-              <div className="mt-2 text-2xl font-bold text-[rgb(var(--ink))]">{plan.price}</div>
-              <p className="mt-1 text-sm text-[rgb(var(--ink)_/_60%)]">{plan.tagline}</p>
-              <ul className="mt-4 flex-1 space-y-2 text-sm text-[rgb(var(--ink)_/_80%)]">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" aria-hidden="true" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-        <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-[rgb(var(--ink)_/_60%)]">
-          For developer-built connections, Dasenter provides an API, signed webhooks, and a JavaScript SDK so your website or app can send store data to the dashboard.
-        </p>
-      </Section>
-
       {/* Final CTA */}
       <Section className="pb-24">
         <div className="card flex flex-col items-center gap-6 bg-ink-950 px-8 py-14 text-center shadow-glow">
-          <h2 className="max-w-xl text-2xl font-bold text-white sm:text-3xl">Ready to connect your first store?</h2>
+          <h2 className="max-w-xl text-2xl font-bold text-white sm:text-3xl">Ready to open your shop?</h2>
           <p className="max-w-lg text-sm leading-relaxed text-white/60">
-            Start with the walkthrough, or open the dashboard directly if you already know where you&apos;re going.
+            Create your account, pick a design and add your first product today.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/get-started" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-accent-100">
-              Get Started <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <a href={`${DASENTER_APP_URL}/register`} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-accent-100">
+              Create your shop <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
             <a
               href={DASENTER_APP_URL}
               target="_blank"

@@ -5,6 +5,7 @@ import { ArrowRight, ArrowLeft, CheckCircle2, AlertTriangle, ArrowUpRight, Zap, 
 import { Section } from '@/components/Section';
 import { CodeBlock } from '@/components/CodeBlock';
 import { ExpandableCode } from '@/components/ExpandableCode';
+import { GuideCosts, GuideProblems, GuideStages } from '@/components/PaymentGuide';
 import { getFeature, CONNECTOR_SLUGS } from '@/content/features';
 
 export function generateStaticParams() {
@@ -74,7 +75,9 @@ export default function ConnectDetailPage({ params }: { params: { slug: string }
             </ul>
           </div>
 
-          <div>
+          {tutorial.stages && <GuideStages stages={tutorial.stages} />}
+
+          {tutorial.steps.length > 0 && <div>
             <h2 className="text-base font-bold text-[rgb(var(--ink))]">Steps</h2>
             <ol className="mt-4 space-y-3">
               {tutorial.steps.map((step, j) => (
@@ -86,7 +89,7 @@ export default function ConnectDetailPage({ params }: { params: { slug: string }
                 </li>
               ))}
             </ol>
-          </div>
+          </div>}
 
           {tutorial.backendExamples && tutorial.backendExamples.length > 0 && (
             <div>
@@ -116,6 +119,9 @@ export default function ConnectDetailPage({ params }: { params: { slug: string }
             </div>
             <p className="mt-3 text-sm leading-relaxed text-amber-900/80 dark:text-amber-300/80">{tutorial.commonMistake}</p>
           </div>
+
+          {tutorial.costs && <GuideCosts costs={tutorial.costs} />}
+          {tutorial.problems && <GuideProblems problems={tutorial.problems} />}
 
           {tutorial.capabilitySupport && (
             <div className="rounded-2xl border border-sky-200 bg-sky-50 p-6 dark:border-sky-500/30 dark:bg-sky-500/10">

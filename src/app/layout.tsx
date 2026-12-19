@@ -8,16 +8,22 @@ import { NEXWEB_SITE_URL } from '@/lib/site';
 export const metadata: Metadata = {
   metadataBase: new URL(NEXWEB_SITE_URL),
   title: {
-    default: 'Dasenter — One control center for your connected websites and stores',
+    default: 'Dasenter: get your own shop website in minutes',
     template: '%s — Dasenter',
   },
   description:
-    'Dasenter centralizes stores, products, orders, integrations, and monitoring for every website you run one control center instead of one dashboard per site.',
+    'Create your online shop in minutes. Pick a design, add your products, and take orders on WhatsApp or get paid online. No coding needed.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Dasenter',
+    images: [{ url: '/share-preview/home-card.jpg', width: 1200, height: 630, alt: 'Dasenter: create your online shop' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/share-preview/home-card.jpg'] },
 };
 
 // Site-wide structured data. Only real, public facts: no ratings, review counts or user numbers.
 const SITE_JSON_LD = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Dasenter', url: NEXWEB_SITE_URL },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Dasenter', url: NEXWEB_SITE_URL, logo: `${NEXWEB_SITE_URL}/brand/dasenter-logo-dark.png` },
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',

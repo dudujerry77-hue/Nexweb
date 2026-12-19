@@ -53,7 +53,7 @@ describe('feature content registry', () => {
   });
 
   it('every feature belongs to a real navigation category', () => {
-    const categories = new Set(['Core', 'Connectivity', 'Operations', 'Trust']);
+    const categories = new Set(['Core', 'Shop', 'Connectivity', 'Operations', 'Trust']);
     for (const feature of features) {
       expect(categories.has(feature.category), `${feature.slug} has unknown category "${feature.category}"`).toBe(true);
     }

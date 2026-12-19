@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Logo } from '@/components/Logo';
 import { features } from '@/content/features';
 
 // developer-install (DIC) is deliberately excluded — its redemption side
@@ -6,6 +7,7 @@ import { features } from '@/content/features';
 // so nothing site-wide (including this footer) links to or lists it.
 const NOT_LISTED = new Set(['developer-install']);
 const CORE = features.filter((f) => f.category === 'Core' && !NOT_LISTED.has(f.slug));
+const SHOP = features.filter((f) => f.category === 'Shop');
 const CONNECTIVITY = features.filter((f) => f.category === 'Connectivity' && !NOT_LISTED.has(f.slug));
 const OPERATIONS = features.filter((f) => f.category === 'Operations' && !NOT_LISTED.has(f.slug));
 
@@ -33,11 +35,10 @@ function LinkColumn({ title, items, twoUp }: { title: string; items: { slug: str
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-[rgb(var(--border))] bg-[rgb(var(--bg-raised))]">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-7">
         <div className="lg:col-span-2">
-          <Link href="/" className="flex items-center gap-2 text-base font-bold tracking-tight text-[rgb(var(--ink))]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink-950 text-sm font-black text-white">D</span>
-            Dasenter
+          <Link href="/" className="inline-flex items-center">
+            <Logo />
           </Link>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[rgb(var(--ink)_/_60%)]">
             One control center for your connected websites and stores. DasWeb is the public site that explains what Dasenter does,
@@ -45,8 +46,9 @@ export function Footer() {
           </p>
         </div>
         <LinkColumn title="Core" items={CORE} />
+        <LinkColumn title="Shop & payments" items={SHOP} />
         {/* Twice the item count of Core/Operations (every real connector
-            lives here), so it gets 2 of the 6 columns, not 1 — enough
+            lives here), so it gets 2 of the 7 columns, not 1 — enough
             room for its own 2-up sub-grid without a long word like
             "WooCommerce" colliding with the column next to it. */}
         <div className="lg:col-span-2">

@@ -4,7 +4,7 @@ import { CONNECTOR_SLUGS, CONNECTOR_TYPES, features, getFeature } from '@/conten
 describe('Nexweb connection guides', () => {
   it('lists the visible connector types', () => {
     expect(CONNECTOR_TYPES.map(({ label }) => label)).toEqual([
-      'Dasenter', 'Frontend', 'Developer connection', 'Shop site',
+      'Dasenter', 'Frontend', 'Developer connection', 'Shop site', 'Shop payments',
     ]);
   });
 
@@ -26,6 +26,21 @@ describe('Nexweb connection guides', () => {
       const tutorial = getFeature(slug)?.tutorial;
       expect(tutorial?.steps.length, `${slug} steps`).toBeGreaterThan(0);
       expect(tutorial?.whatYouNeed.length, `${slug} prerequisites`).toBeGreaterThan(0);
+    }
+  });
+
+  it('has a full payment guide for Paystack and Flutterwave', () => {
+    for (const slug of ['paystack', 'flutterwave']) {
+      const tutorial = getFeature(slug)?.tutorial;
+      expect(tutorial?.stages?.length, `${slug} stages`).toBeGreaterThanOrEqual(6);
+      for (const stage of tutorial?.stages ?? []) expect(stage.steps.length, stage.title).toBeGreaterThan(0);
+      // Owners type passwords on these sites, so a guide may only ever link to the real ones.
+      const links = [...(tutorial?.stages?.flatMap((stage) => stage.links ?? []) ?? []), tutorial!.costs!.source];
+      for (const { href } of links) {
+        const url = new URL(href);
+        expect(url.protocol).toBe('https:');
+        expect(url.hostname === `${slug}.com` || url.hostname.endsWith(`.${slug}.com`), href).toBe(true);
+      }
     }
   });
 

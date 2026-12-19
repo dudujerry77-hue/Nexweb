@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Section } from '@/components/Section';
-import { CONNECTOR_TYPES, getFeature } from '@/content/features';
+import { CONNECTOR_TYPES, getFeature, guideHref } from '@/content/features';
 
 export const metadata: Metadata = {
   title: 'How to connect',
-  description: 'Step-by-step guides for all the ways to connect a website, app, developer, or shop site to Dasenter.',
+  description: 'Step-by-step guides for connecting a website, app, developer or shop site to Dasenter, and for taking payments with Paystack or Flutterwave.',
 };
 
 export default function ConnectIndexPage() {
@@ -16,7 +16,7 @@ export default function ConnectIndexPage() {
         <span className="eyebrow">Tutorials</span>
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-[rgb(var(--ink))] sm:text-4xl">How to connect a store</h1>
         <p className="mt-4 text-lg leading-relaxed text-[rgb(var(--ink)_/_60%)]">
-          Pick the connection that matches your setup. Dasenter has three connection methods; the other options cover a frontend-only website, a developer request, or a Dasenter shop site.
+          Pick the connection that matches your setup. Dasenter has three connection methods; the other options cover a frontend-only website, a developer request, or a Dasenter shop site and its online payments.
         </p>
       </div>
 
@@ -25,7 +25,7 @@ export default function ConnectIndexPage() {
           {CONNECTOR_TYPES.map((connector) => {
             const feature = connector.slug ? getFeature(connector.slug) : null;
             const description = connector.children
-              ? 'Connect your own backend using the Dasenter API or Webhooks, or add the JavaScript SDK to monitor a website.'
+              ? connector.description
               : feature?.tutorial?.whatItDoes ?? '';
             return <article key={connector.id} className="card flex h-full flex-col p-5">
               <div className="flex items-start justify-between gap-3">
@@ -36,7 +36,7 @@ export default function ConnectIndexPage() {
               {connector.children ? <div className="mt-4 space-y-2 border-t border-[rgb(var(--border))] pt-3">
                 {connector.children.map((slug) => {
                   const child = getFeature(slug);
-                  return child && <Link key={slug} href={`/learn-more/${slug}`} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm font-medium text-accent-700 transition hover:bg-[rgb(var(--bg))] dark:text-accent-400">
+                  return child && <Link key={slug} href={guideHref(slug)} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm font-medium text-accent-700 transition hover:bg-[rgb(var(--bg))] dark:text-accent-400">
                     {child.title.replace('The Dasenter ', '').replace('Dasenter ', '')}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>;
                 })}

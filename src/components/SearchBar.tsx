@@ -47,7 +47,7 @@ function featureSections(f: Feature): { label: string; text: string }[] {
   if (f.tutorial) {
     sections.push({
       label: 'How to connect',
-      text: [f.tutorial.whatItDoes, ...f.tutorial.whatYouNeed, ...f.tutorial.steps, f.tutorial.successLooksLike, f.tutorial.commonMistake].join(' '),
+      text: [f.tutorial.whatItDoes, ...f.tutorial.whatYouNeed, ...f.tutorial.steps, ...(f.tutorial.stages ?? []).flatMap((stage) => [stage.title, stage.intro ?? '', ...stage.steps, stage.note ?? '']), ...(f.tutorial.problems ?? []).flatMap((item) => [item.question, item.answer]), f.tutorial.successLooksLike, f.tutorial.commonMistake].join(' '),
     });
     if (f.tutorial.capabilitySupport) {
       sections.push({ label: 'Making Product Push/Pull supported', text: f.tutorial.capabilitySupport });

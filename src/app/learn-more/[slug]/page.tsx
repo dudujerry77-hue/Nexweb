@@ -71,7 +71,7 @@ export default function LearnMoreDetailPage({ params }: { params: { slug: string
       </Link>
 
       <div className="mt-6 max-w-3xl">
-        <span className="eyebrow">{feature.category}</span>
+        <span className="eyebrow">{feature.category === 'Shop' ? 'Shop & payments' : feature.category}</span>
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-[rgb(var(--ink))] sm:text-4xl">{feature.title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-[rgb(var(--ink)_/_60%)]">{feature.tagline}</p>
       </div>
@@ -184,7 +184,7 @@ export default function LearnMoreDetailPage({ params }: { params: { slug: string
             href={`/connect/${feature.slug}`}
             className="btn-primary w-full"
           >
-            <GraduationCap className="h-4 w-4" aria-hidden="true" /> How to connect
+            <GraduationCap className="h-4 w-4" aria-hidden="true" /> {feature.category === 'Shop' ? 'See the step-by-step guide' : 'How to connect'}
           </Link>
         )}
       </div>

@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { X, ArrowUpRight, ChevronRight } from 'lucide-react';
+import { Logo } from '@/components/Logo';
 import { DASENTER_APP_URL } from '@/lib/site';
-import { CONNECTOR_SLUGS, CONNECTOR_TYPES, features, getFeature } from '@/content/features';
+import { CONNECTOR_SLUGS, CONNECTOR_TYPES, features, getFeature, guideHref } from '@/content/features';
 
 /**
  * Every page of the site, as one tree. A node with `href` is a page; a
@@ -17,15 +18,15 @@ import { CONNECTOR_SLUGS, CONNECTOR_TYPES, features, getFeature } from '@/conten
  */
 type NavNode = { id: string; label: string; href?: string; children?: NavNode[] };
 
-const CATEGORIES = ['Core', 'Connectivity', 'Operations', 'Trust'] as const;
+const CATEGORIES = ['Core', 'Shop', 'Connectivity', 'Operations', 'Trust'] as const;
 
 const featureNode = (slug: string, label?: string): NavNode => {
   const feature = getFeature(slug);
-  return { id: `feature-${slug}`, label: label ?? feature?.title ?? slug, href: `/learn-more/${slug}` };
+  return { id: `feature-${slug}`, label: label ?? feature?.title ?? slug, href: guideHref(slug) };
 };
 
 const shortConnectorTitle = (slug: string) =>
-  (getFeature(slug)?.title ?? slug).replace('The Dasenter ', '').replace('Dasenter ', '');
+  (getFeature(slug)?.title ?? slug).replace('The Dasenter ', '').replace('Dasenter ', '').replace(' payments', '');
 
 const NAV_TREE: NavNode[] = [
   { id: 'home', label: 'Home', href: '/' },
@@ -36,10 +37,10 @@ const NAV_TREE: NavNode[] = [
     href: '/learn-more',
     children: CATEGORIES.map((category) => ({
       id: `category-${category}`,
-      label: category,
+      label: category === 'Shop' ? 'Shop & payments' : category,
       // Connector features live under Connections below, not repeated here.
       children: features
-        .filter((f) => f.category === category && !(CONNECTOR_SLUGS as readonly string[]).includes(f.slug))
+        .filter((f) => f.category === category && f.slug !== 'developer-install' && !(CONNECTOR_SLUGS as readonly string[]).includes(f.slug))
         .map((f) => featureNode(f.slug)),
     })).filter((group) => group.children.length > 0),
   },
@@ -57,7 +58,6 @@ const NAV_TREE: NavNode[] = [
         : featureNode(connector.slug, connector.label),
     ),
   },
-  { id: 'pricing', label: 'Pricing', href: '/#pricing' },
   { id: 'stores', label: 'Find a shop', href: '/stores' },
   {
     id: 'developer-tools',
@@ -79,8 +79,9 @@ function isActive(node: NavNode, pathname: string) {
   if (pathOf(node.href) === pathname) return true;
   // A connector's /connect/<slug> guide is reached from its /learn-more/<slug>
   // description page, so it highlights the same sidebar entry.
-  const slug = node.href.startsWith('/learn-more/') ? node.href.slice('/learn-more/'.length) : null;
-  return slug !== null && (CONNECTOR_SLUGS as readonly string[]).includes(slug) && pathname === `/connect/${slug}`;
+  const [, section, slug] = node.href.split('/');
+  if (!slug || !(CONNECTOR_SLUGS as readonly string[]).includes(slug)) return false;
+  return pathname === (section === 'connect' ? `/learn-more/${slug}` : `/connect/${slug}`);
 }
 
 function containsActive(node: NavNode, pathname: string): boolean {
@@ -169,9 +170,8 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
       }`}
     >
       <div className="flex h-16 shrink-0 items-center justify-between px-5">
-        <Link href="/" onClick={onClose} className="flex items-center gap-2 text-base font-bold tracking-tight text-[rgb(var(--ink))]">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink-950 text-sm font-black text-white">D</span>
-          Dasenter
+        <Link href="/" onClick={onClose} className="flex items-center">
+          <Logo />
         </Link>
         <button
           type="button"
