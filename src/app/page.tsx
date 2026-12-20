@@ -36,7 +36,7 @@ const HIGHLIGHT_SLUGS = ['products', 'product-sync', 'orders', 'integrations', '
 
 // The shop-site path: a merchant without a website gets a public shop at <name>.dasenter.com.
 const SHOP_STEPS = [
-  { title: 'Pick a design', body: 'Choose from 32 ready-made designs for shops and restaurants, then add your products and prices.' },
+  { title: 'Pick a design', body: 'Choose from 50 ready-made designs for shops and restaurants, then add your products and prices.' },
   { title: 'Share your link', body: 'Send your shop link on WhatsApp, Instagram or anywhere your customers are. They can browse and order any time you are open.' },
   { title: 'Get orders and get paid', body: 'Take orders on WhatsApp, or let customers pay online straight into your own Paystack or Flutterwave account.' },
 ];
