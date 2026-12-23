@@ -258,8 +258,9 @@ export const features: Feature[] = [
     ],
     limitations: [
       'Push and Pull are only implemented for the Dasenter Webhooks (`custom_webhook`) integration today. A store must configure that integration\'s outbound destination for either to work; without one configured, both correctly report `unsupported` rather than pretending to succeed.',
+      'A Frontend SDK website (one with no backend) has nothing to receive a push, so the Products page shows "Outbound sync not supported yet" for it. Nothing needs fixing: the website loads the store\'s active products itself with `Dasenter.getProducts()`. Add or edit a product in Dasenter and it shows on the website the next time the page is opened.',
     ],
-    related: ['products', 'webhooks', 'integrations', 'security'],
+    related: ['products', 'webhooks', 'frontend-sdk', 'integrations', 'security'],
     tutorial: {
       whatItDoes: 'Sends a product to your connected website\'s backend (Push), or reads that backend\'s current catalog back into Dasenter (Pull).',
       whatYouNeed: [
@@ -285,7 +286,7 @@ export const features: Feature[] = [
         },
       ],
       successLooksLike: 'The product card shows Pushed, and the connected website\'s own backend genuinely has the product verified by its real response, not assumed.',
-      commonMistake: 'Push and Pull only work for the Dasenter Webhooks integration, and only once a destination URL is actually configured. Without one, Dasenter reports unsupported honestly rather than pretending to succeed.',
+      commonMistake: 'Push and Pull only work for the Dasenter Webhooks integration, and only once a destination URL is actually configured. Without one, Dasenter reports unsupported honestly rather than pretending to succeed. A Frontend SDK website does not need Push: it loads products itself with Dasenter.getProducts().',
     },
   },
   {
